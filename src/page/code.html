@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google" content="notranslate" />
+    <title>Jinko - Code IDE</title>
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/code.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;700&family=Calistoga&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar code-navbar">
+      <div class="container header-container">
+        <a href="index.html" class="logo">
+          <img src="../../assets/images/logo.png" alt="Jinko Logo" class="logo-img" />
+          <span class="logo-text">Jinko</span>
+        </a>
+        <nav class="header-menu" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="#" class="nav-link">튜토리얼</a>
+          <a href="#" class="nav-link">Git 저장소 기록</a>
+          <a href="#" class="nav-link">GitHub 공유</a>
+        </nav>
+        <div class="header-actions code-actions">
+          <button
+            id="downloadBtn"
+            class="btn btn-small btn-outline code-tool-btn code-download-btn"
+            type="button"
+            data-tooltip="Ctrl + Shift + S로 간편하게 파일을 저장해보세요!"
+            aria-label="Download"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M5 20h14a1 1 0 0 0 1-1v-3h-2v2H6v-2H4v3a1 1 0 0 0 1 1Zm7-18a1 1 0 0 1 1 1v8.17l2.59-2.58L17 10l-5 5-5-5 1.41-1.41L11 11.17V3a1 1 0 0 1 1-1Z" />
+              </svg>
+            </span>
+            <span class="btn-label">Download</span>
+          </button>
+          <button
+            id="copyBtn"
+            class="btn btn-small btn-outline code-tool-btn"
+            type="button"
+            aria-label="Copy"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z" />
+              </svg>
+            </span>
+            <span class="btn-label">Copy</span>
+          </button>
+          <button id="runBtn" class="btn btn-small btn-blue" type="button">실행</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="fileImportDock" class="file-import-dock" aria-label="파일 가져오기">
+      <button
+        id="fileImportToggle"
+        class="file-import-toggle"
+        type="button"
+        aria-label="파일 가져오기 열기"
+        aria-expanded="false"
+      >
+        <img
+          src="../../assets/images/play_arrow_24dp_FFFFFF.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      </button>
+      <button id="fileImportAction" class="file-import-action" type="button" aria-label="파일 가져오기">
+        <img
+          src="../../assets/images/folder_open_24dp_FFFFFF.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+
+    <input
+      id="fileInput"
+      class="sr-only-file-input"
+      type="file"
+      accept=".kt,text/x-kotlin,text/plain"
+      aria-label="Kotlin 파일 가져오기"
+    />
+
+    <main class="code-main">
+      <div id="editorWrapper" class="editor-wrapper">
+        <pre id="highlightLayer" class="highlight-layer" aria-hidden="true"></pre>
+        <textarea
+          id="codeInput"
+          class="code-input"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="fun main() {\n    println(\"Hello Kotlin\")\n}"
+        ></textarea>
+        <ul id="autocompleteList" class="autocomplete-list" hidden></ul>
+      </div>
+    </main>
+
+    <section id="outputPanel" class="output-panel" aria-live="polite">
+      <div id="outputResizer" class="output-resizer" title="드래그해서 높이 조절"></div>
+      <div class="output-header">
+        <strong>실행 결과</strong>
+        <button id="closeOutputBtn" class="output-close" type="button">닫기</button>
+      </div>
+      <pre id="outputContent" class="output-content">결과가 없습니다.</pre>
+    </section>
+
+    <!-- Unavailable Feature Modal -->
+    <div id="unavailableModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2>아직 준비 중인 기능입니다!</h2>
+        <p>이 기능은 현재 개발 중입니다.<br />조금만 더 기다려주세요.</p>
+        <button class="modal-button" onclick="document.getElementById('unavailableModal').classList.remove('active')">확인</button>
+      </div>
+    </div>
+
+    <div id="loginRequiredModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2>로그인을 먼저 해주세요!</h2>
+        <p>해당 기능은 로그인 후 이용할 수 있습니다.</p>
+        <div class="modal-actions">
+          <a href="login.html" class="modal-button modal-link-button">로그인 하러가기</a>
+          <button class="modal-button" onclick="document.getElementById('loginRequiredModal').classList.remove('active')">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="copyToast" class="copy-toast" role="status" aria-live="polite" aria-atomic="true">
+      코드가 복사되었습니다!
+    </div>
+
+    <script src="../js/code.js"></script>
+  </body>
+</html>

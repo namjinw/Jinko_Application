@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google" content="notranslate" />
+    <title>Jinko - 로그인</title>
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;700&family=Calistoga&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="login-body">
+    <!-- Background Decorations -->
+    <div class="bg-decorations">
+      <div class="decor-circle-large"></div>
+      <div class="decor-circle-small"></div>
+      <div class="decor-stripes"></div>
+      <div class="decor-triangles">
+        <div class="triangle triangle-1"></div>
+        <div class="triangle triangle-2"></div>
+        <div class="triangle triangle-3"></div>
+      </div>
+    </div>
+
+    <a
+      href="index.html"
+      class="login-back-btn"
+      aria-label="Home으로 돌아가기"
+      onclick="
+        location.replace('index.html');
+        return false;
+      "
+    >
+      <span class="login-back-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img" focusable="false">
+          <path d="M15.5 5 9 11.5l6.5 6.5-1.4 1.4L6.2 11.5l7.9-7.9L15.5 5Z" />
+        </svg>
+      </span>
+      <span class="login-back-text">Home</span>
+    </a>
+
+    <main class="login-main">
+      <div class="login-container">
+        <div class="login-header-group">
+          <img
+            src="../../assets/images/mdi_github.png"
+            alt="Jinko Logo"
+            class="github-logo"
+          />
+          <h1 class="login-title">LOGIN</h1>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="username"
+              placeholder="Username or email address"
+              autocomplete="off"
+            />
+            <div class="underline"></div>
+            <p id="usernameError" class="input-error" aria-live="polite"></p>
+          </div>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              autocomplete="off"
+            />
+            <div class="underline"></div>
+            <p id="passwordError" class="input-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-submit">login</button>
+        </form>
+      </div>
+    </main>
+
+    <div id="loginModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2>기능 준비중 입니다!</h2>
+        <p>로그인은 현재 개발 중입니다.<br />조금만 더 기다려주세요.</p>
+        <button id="loginModalClose" class="modal-button" type="button">
+          확인
+        </button>
+      </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+  </body>
+</html>

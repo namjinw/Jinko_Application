@@ -1,0 +1,521 @@
+:root {
+  --bg-color: #000000;
+  --card-bg: #1a1a1a;
+  --text-color: #ffffff;
+  --primary-gradient: linear-gradient(
+    90deg,
+    #ff3bff 0%,
+    #ecbfbf 38%,
+    #5c24ff 76%,
+    #d94fd5 100%
+  );
+  --gradient-alt: linear-gradient(
+    131deg,
+    rgba(255, 28, 247, 1) 2%,
+    rgba(0, 240, 255, 1) 100%
+  );
+  --button-blue-gradient: linear-gradient(180deg, #497cff 0%, #001664 100%);
+  --button-silver-gradient: linear-gradient(180deg, #d1d3e2 0%, #75629d 100%);
+  --logo-gradient: linear-gradient(154deg, #6f73e1 2%, #f8890a 100%);
+  --blur-1-color: #fc4ff6;
+  --blur-2-color: #8c26cc;
+  --blur-3-color: #5d6ef3;
+
+  /* Fluid Typography Variables */
+  --fs-xl: clamp(3rem, 3vw + 2.4rem, 6rem); /* 48px to 96px */
+  --fs-lg: clamp(2.5rem, 2.5vw + 2rem, 5rem); /* 40px to 80px */
+  --fs-md: clamp(1.5rem, 1.5vw + 1.2rem, 3rem); /* 24px to 48px */
+  --fs-base: clamp(1rem, 0.25vw + 0.95rem, 1.25rem); /* 16px to 20px */
+  --fs-sm: clamp(0.575rem, 0.25vw + 0.825rem, 1.125rem); /* 14px to 18px */
+  --fs-xs: clamp(0.75rem, 0.1vw + 0.72rem, 0.875rem); /* 12px to 14px */
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Calistoga&family=Space+Grotesk:wght@300;400;500;600;700&family=Nanum+Myeongjo&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 1440px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Background Decorations */
+.background-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blur-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.4;
+}
+
+.blur-1 {
+  width: 30rem;
+  height: 30rem;
+  background-color: var(--blur-1-color);
+  top: 10%;
+  right: 5%;
+}
+.blur-2 {
+  width: 35rem;
+  height: 35rem;
+  background-color: var(--blur-2-color);
+  top: 20%;
+  left: -5%;
+}
+.blur-3 {
+  width: 40rem;
+  height: 40rem;
+  background-color: var(--blur-3-color);
+  top: -10%;
+  left: 10%;
+}
+
+.looper-bg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1400px;
+  opacity: 0.3;
+}
+
+/* Navbar */
+.navbar {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.nav-link {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  transition: opacity 0.3s;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+.logo-img {
+  width: 3rem;
+  height: 3rem;
+}
+
+.logo-text {
+  font-family: "Calistoga", cursive;
+  font-size: 2.5rem;
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.btn {
+  padding: 1.25rem 2rem;
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-small {
+  padding: 0.35rem 1.5rem;
+  font-size: 0.9rem;
+}
+.btn-large {
+  padding: 1.5rem 3rem;
+  font-size: 1.3rem;
+}
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: var(--text-color);
+}
+.btn-blue {
+  background: var(--button-blue-gradient);
+  color: var(--text-color);
+  box-shadow: 0 4px 15px rgba(73, 124, 255, 0.3);
+}
+.btn-blue:hover {
+  box-shadow: 0 6px 20px rgba(73, 124, 255, 0.5);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-color);
+}
+
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.gradient-text-alt {
+  background: var(--gradient-alt);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Typography Utilities */
+.fs-xl {
+  font-size: var(--fs-xl);
+}
+.fs-lg {
+  font-size: var(--fs-lg);
+}
+.fs-md {
+  font-size: var(--fs-md);
+}
+.fs-base {
+  font-size: var(--fs-base);
+}
+.fs-sm {
+  font-size: var(--fs-sm);
+}
+.fs-xs {
+  font-size: var(--fs-xs);
+}
+
+.fw-black {
+  font-weight: 900;
+}
+.fw-extrabold {
+  font-weight: 800;
+}
+.fw-bold {
+  font-weight: 700;
+}
+.fw-semibold {
+  font-weight: 600;
+}
+.fw-medium {
+  font-weight: 500;
+}
+.fw-regular {
+  font-weight: 400;
+}
+.fw-light {
+  font-weight: 300;
+}
+
+.ff-heading {
+  font-family: "Calistoga", cursive;
+}
+.ff-accent {
+  font-family: "Space Grotesk", sans-serif;
+}
+.ff-serif {
+  font-family: "Nanum Myeongjo", serif;
+}
+.ff-base {
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.lh-tight {
+  line-height: 1.1;
+}
+.lh-base {
+  line-height: 1.5;
+}
+.lh-relaxed {
+  line-height: 1.8;
+}
+
+.ls-wide {
+  letter-spacing: 0.1em;
+}
+.ls-tight {
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 0.8rem 0;
+  }
+
+  .header-container {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .header-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 0.4rem 0.7rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+    justify-self: end;
+    padding-left: 0.25rem;
+  }
+
+  .header-actions .nav-link {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 0.25rem 0.35rem;
+    font-size: clamp(0.74rem, 2.7vw, 0.92rem);
+    white-space: nowrap;
+  }
+}
+
+/* Unavailable Feature Modal/Popup */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #521258;
+  border-radius: 32px;
+  padding: 3rem 2.5rem;
+  max-width: 480px;
+  width: min(90vw, 480px);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: modalSlideIn 0.3s ease forwards;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  font-size: 1.875rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  letter-spacing: 2%;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.modal-content p {
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.modal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  min-height: 48px;
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.modal-button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-button:active {
+  transform: scale(0.98);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.modal-link-button {
+  border: 1px solid #ad2db8;
+  color: #f0c8f4;
+  min-width: 0;
+}
+
+.modal-link-button:hover {
+  background: rgba(173, 45, 184, 0.08);
+  border-color: #c95bd3;
+}
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-content {
+    width: min(100%, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+    padding: 1.1rem 0.9rem;
+    border-radius: 22px;
+    max-height: calc(100vh - 2rem);
+  }
+
+  .modal-content h2 {
+    font-size: clamp(1.15rem, 4.6vw, 1.35rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-content p {
+    font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+    margin-bottom: 1.2rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .modal-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    font-size: 0.98rem;
+  }
+}
