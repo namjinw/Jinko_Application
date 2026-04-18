@@ -1,7 +1,12 @@
 :root {
+  /* :root는 문서 전체에서 공통으로 쓰는 CSS 변수(커스텀 속성) 선언 영역입니다. */
+
+  /* 기본 배경/텍스트 색상 토큰 */
   --bg-color: #000000;
   --card-bg: #1a1a1a;
   --text-color: #ffffff;
+
+  /* 메인 포인트 그라디언트(강조 텍스트/브랜드 포인트에 사용) */
   --primary-gradient: linear-gradient(
     90deg,
     #ff3bff 0%,
@@ -9,19 +14,25 @@
     #5c24ff 76%,
     #d94fd5 100%
   );
+
+  /* 보조 강조용 그라디언트 */
   --gradient-alt: linear-gradient(
     131deg,
     rgba(255, 28, 247, 1) 2%,
     rgba(0, 240, 255, 1) 100%
   );
+
+  /* 버튼/로고 전용 그라디언트 */
   --button-blue-gradient: linear-gradient(180deg, #497cff 0%, #001664 100%);
   --button-silver-gradient: linear-gradient(180deg, #d1d3e2 0%, #75629d 100%);
   --logo-gradient: linear-gradient(154deg, #6f73e1 2%, #f8890a 100%);
+
+  /* 배경 블러 원형 데코 색상 */
   --blur-1-color: #fc4ff6;
   --blur-2-color: #8c26cc;
   --blur-3-color: #5d6ef3;
 
-  /* Fluid Typography Variables */
+  /* 반응형 글자 크기 토큰(clamp: 최소값, 유동값, 최대값) */
   --fs-xl: clamp(3rem, 3vw + 2.4rem, 6rem); /* 48px to 96px */
   --fs-lg: clamp(2.5rem, 2.5vw + 2rem, 5rem); /* 40px to 80px */
   --fs-md: clamp(1.5rem, 1.5vw + 1.2rem, 3rem); /* 24px to 48px */
@@ -137,6 +148,7 @@ body {
   width: 100%;
 }
 
+/* 로고 */
 .logo {
   display: flex;
   align-items: center;
@@ -145,6 +157,7 @@ body {
   text-decoration: none;
 }
 
+/* 헤더 */
 .header-menu {
   display: flex;
   align-items: center;
@@ -170,6 +183,7 @@ body {
 .nav-link:hover {
   opacity: 0.8;
 }
+/* 헤더 */
 
 .logo-img {
   width: 3rem;

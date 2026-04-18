@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let copyToastTimer = null;
   const OUTPUT_PANEL_DEFAULT_HEIGHT = 240;
 
+  // 출력 패널의 열림 상태/높이에 맞춰 편집기 하단 여백 CSS 변수를 동기화한다.
   function syncOutputPanelOffset() {
     const currentHeight = outputPanel?.classList.contains("open")
       ? Math.max(outputPanel.offsetHeight, OUTPUT_PANEL_DEFAULT_HEIGHT)
@@ -31,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // 현재 에디터 코드를 Kotlin 파일로 다운로드한다.
   function downloadKotlinFile() {
     const blob = new Blob([codeInput.value], {
       type: "text/x-kotlin;charset=utf-8",
@@ -45,16 +47,19 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(url);
   }
 
+  // 파일 불러오기 도크를 연다.
   function openFileImportDock() {
     fileImportDock?.classList.add("open");
     fileImportToggle?.setAttribute("aria-expanded", "true");
   }
 
+  // 파일 불러오기 도크를 닫는다.
   function closeFileImportDock() {
     fileImportDock?.classList.remove("open");
     fileImportToggle?.setAttribute("aria-expanded", "false");
   }
 
+  // 파일 불러오기 도크의 열림/닫힘 상태를 토글한다.
   function toggleFileImportDock() {
     if (!fileImportDock) {
       return;
@@ -67,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // 파일 선택 다이얼로그를 열고 도크를 닫는다.
   function openFilePicker() {
     if (!fileInput) {
       return;
@@ -77,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     closeFileImportDock();
   }
 
+  // 에디터 코드를 클립보드로 복사한다(Clipboard API 우선, 실패 시 폴백).
   async function copyCodeToClipboard() {
     const code = codeInput.value;
 
@@ -96,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tempTextArea.remove();
   }
 
+  // 코드 복사 완료 토스트를 잠시 표시한다.
   function showCopyToast() {
     if (!copyToast) {
       return;
@@ -754,12 +762,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Enter") {
       const start = codeInput.selectionStart;
       const text = codeInput.value;
+      const lineStart = text.lastIndexOf("\n", start - 1) + 1;
+      const currentLine = text.slice(lineStart, start);
+      const indentMatch = currentLine.match(/^[\t ]*/);
+      const baseIndent = indentMatch ? indentMatch[0] : "";
       const prevChar = text[start - 1];
       const nextChar = text[start];
+
+      event.preventDefault();
+
       if (prevChar === "{" && nextChar === "}") {
-        event.preventDefault();
-        insertTextAtCursor("\n    \n", -1);
+        const innerIndent = `${baseIndent}    `;
+        insertTextAtCursor(
+          `\n${innerIndent}\n${baseIndent}`,
+          -(baseIndent.length + 1),
+        );
+        return;
       }
+
+      insertTextAtCursor(`\n${baseIndent}`);
+      return;
     }
   });
 
@@ -793,6 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // 문서 전체 기본 드래그/드롭 동작을 막아 브라우저의 파일 열림을 방지한다.
   document.addEventListener("dragover", (event) => {
     if (event.dataTransfer?.types?.includes("Files")) {
       event.preventDefault();
@@ -805,6 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // 에디터 영역 드래그 앤 드롭으로 .kt 파일을 불러온다.
   editorWrapper.addEventListener("dragenter", (event) => {
     event.preventDefault();
     dragCounter.value += 1;
@@ -867,6 +891,8 @@ document.addEventListener("DOMContentLoaded", () => {
       closeFileImportDock();
     }
   });
+
+  // 출력 패널 관련 전역 이벤트를 연결한다.
   window.addEventListener("resize", syncOutputPanelOffset);
   runBtn.addEventListener("click", executeCode);
   closeOutputBtn.addEventListener("click", () => {
@@ -881,11 +907,17 @@ document.addEventListener("DOMContentLoaded", () => {
   syncOutputPanelOffset();
 });
 
-// Header menu handling for code page
+// 코드 페이지 헤더 메뉴 동작(준비중/로그인 필요 모달) 처리
 document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll(".header-menu .nav-link");
   const unavailableModal = document.getElementById("unavailableModal");
   const loginRequiredModal = document.getElementById("loginRequiredModal");
+  const unavailableModalCloseBtn = document.getElementById(
+    "unavailableModalCloseBtn",
+  );
+  const loginRequiredModalCloseBtn = document.getElementById(
+    "loginRequiredModalCloseBtn",
+  );
   const unavailableMenus = ["튜토리얼"];
   const loginRequiredMenus = [
     "Git 저장소 기록",
@@ -927,6 +959,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === loginRequiredModal) {
         loginRequiredModal.classList.remove("active");
       }
+    });
+  }
+
+  if (unavailableModalCloseBtn) {
+    unavailableModalCloseBtn.addEventListener("click", () => {
+      unavailableModal?.classList.remove("active");
+    });
+  }
+
+  if (loginRequiredModalCloseBtn) {
+    loginRequiredModalCloseBtn.addEventListener("click", () => {
+      loginRequiredModal?.classList.remove("active");
     });
   }
 });

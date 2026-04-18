@@ -6,19 +6,24 @@
     <meta name="google" content="notranslate" />
     <title>Jinko - 효과적인 Kotlin 학습</title>
     <link rel="stylesheet" href="../css/common.css" />
+    <!-- 공용 css -->
     <link rel="stylesheet" href="../css/index.css" />
+    <!-- 인덱스 css -->
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;700&family=Calistoga&display=swap"
       rel="stylesheet"
     />
+    <!-- Google Fonts -->
   </head>
   <body class="dark-theme">
+    <!-- 배경 -->
     <div class="background-decorations">
       <div class="blur-circle blur-1"></div>
       <div class="blur-circle blur-2"></div>
       <img src="../../assets/images/looper-bg.svg" alt="" class="looper-bg" />
     </div>
 
+    <!-- 헤더 -->
     <header class="navbar">
       <div class="container header-container">
         <a href="index.html" class="logo">
@@ -50,6 +55,7 @@
       </div>
     </header>
 
+    <!-- 히어로 섹션 -->
     <main class="hero-section landing-hero">
       <div class="container landing-container">
         <div class="landing-content">
@@ -62,16 +68,10 @@
             AI 가이드와 함께라면 Kotlin 정복이 더 쉬워집니다.
           </p>
           <div class="cta-group">
-            <button
-              onclick="location.href = 'login.html'"
-              class="btn btn-blue btn-large"
-            >
+            <button id="startNowBtn" class="btn btn-blue btn-large">
               지금 시작하기
             </button>
-            <button
-              onclick="location.href = 'code.html'"
-              class="btn btn-outline"
-            >
+            <button id="goCodeBtn" class="btn btn-outline">
               코드 작업해보기
             </button>
           </div>
@@ -79,24 +79,16 @@
       </div>
     </main>
 
-    <!-- Unavailable Feature Modal -->
+    <!-- 준비 중임 모달 -->
     <div id="unavailableModal" class="modal-overlay">
       <div class="modal-content">
         <h2>아직 준비 중인 기능입니다!</h2>
         <p>이 기능은 현재 개발 중입니다.<br />조금만 더 기다려주세요.</p>
-        <button
-          class="modal-button"
-          onclick="
-            document
-              .getElementById('unavailableModal')
-              .classList.remove('active')
-          "
-        >
-          확인
-        </button>
+        <button id="unavailableModalCloseBtn" class="modal-button">확인</button>
       </div>
     </div>
 
+    <!-- 로그인 필요 모달 -->
     <div id="loginRequiredModal" class="modal-overlay">
       <div class="modal-content">
         <h2>로그인을 먼저 해주세요!</h2>
@@ -105,14 +97,7 @@
           <a href="login.html" class="modal-button modal-link-button"
             >로그인 하러가기</a
           >
-          <button
-            class="modal-button"
-            onclick="
-              document
-                .getElementById('loginRequiredModal')
-                .classList.remove('active')
-            "
-          >
+          <button id="loginRequiredModalCloseBtn" class="modal-button">
             닫기
           </button>
         </div>

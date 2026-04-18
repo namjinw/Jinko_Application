@@ -119,7 +119,7 @@
       <div class="modal-content">
         <h2>아직 준비 중인 기능입니다!</h2>
         <p>이 기능은 현재 개발 중입니다.<br />조금만 더 기다려주세요.</p>
-        <button class="modal-button" onclick="document.getElementById('unavailableModal').classList.remove('active')">확인</button>
+        <button id="unavailableModalCloseBtn" class="modal-button" type="button">확인</button>
       </div>
     </div>
 
@@ -129,7 +129,7 @@
         <p>해당 기능은 로그인 후 이용할 수 있습니다.</p>
         <div class="modal-actions">
           <a href="login.html" class="modal-button modal-link-button">로그인 하러가기</a>
-          <button class="modal-button" onclick="document.getElementById('loginRequiredModal').classList.remove('active')">닫기</button>
+          <button id="loginRequiredModalCloseBtn" class="modal-button" type="button">닫기</button>
         </div>
       </div>
     </div>
